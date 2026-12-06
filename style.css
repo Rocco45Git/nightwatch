@@ -1,0 +1,105 @@
+/* Nightwatch canvas presentation; menu and touch HUD can be layered by the host UI. */
+:root {
+  --nw-ink: #10111a;
+  --nw-panel: rgba(12, 14, 24, .88);
+  --nw-cream: #f3e8d8;
+  --nw-gold: #e2bd79;
+  --nw-red: #bc5965;
+}
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  aspect-ratio: 16 / 9;
+  background: #111522;
+  border: 1px solid rgba(235, 211, 183, .16);
+  border-radius: 14px;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, .48), 0 0 28px rgba(80, 65, 100, .14);
+  object-fit: contain;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.nightwatch-shell {
+  position: relative;
+  width: min(100%, 1100px);
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--nw-ink);
+  color: var(--nw-cream);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.nightwatch-shell *, .nightwatch-shell *::before, .nightwatch-shell *::after { box-sizing: border-box; }
+.nightwatch-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 4vw, 36px);
+  color: var(--nw-cream);
+  background: radial-gradient(ellipse at 72% 40%, rgba(61, 54, 77, .15), transparent 55%), rgba(8, 10, 17, .72);
+  text-align: center;
+}
+.nightwatch-panel {
+  width: min(100%, 480px);
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid rgba(237, 213, 180, .2);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(33, 30, 43, .96), rgba(16, 18, 28, .97));
+  box-shadow: 0 25px 70px rgba(0,0,0,.5);
+}
+.nightwatch-panel h1 { margin: 0 0 10px; color: var(--nw-gold); font-size: clamp(26px, 5vw, 42px); letter-spacing: .12em; }
+.nightwatch-panel p { color: rgba(243, 232, 216, .82); line-height: 1.55; }
+.nightwatch-button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid rgba(240, 214, 174, .25);
+  border-radius: 10px;
+  color: var(--nw-cream);
+  background: linear-gradient(180deg, #6e4859, #432f42);
+  font: 700 14px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.nightwatch-button:hover { filter: brightness(1.16); }
+.nightwatch-button:focus-visible { outline: 3px solid var(--nw-gold); outline-offset: 3px; }
+.nightwatch-controls {
+  position: absolute;
+  z-index: 3;
+  inset: auto 14px 16px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.nightwatch-controls button, .nightwatch-controls [data-control] {
+  pointer-events: auto;
+  min-width: 48px;
+  min-height: 48px;
+  border: 1px solid rgba(250, 236, 219, .24);
+  border-radius: 14px;
+  color: #fff7ec;
+  background: rgba(16, 18, 29, .78);
+  box-shadow: 0 5px 18px rgba(0,0,0,.3);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.nightwatch-controls button:active, .nightwatch-controls [data-control]:active { background: rgba(119, 72, 88, .9); transform: scale(.96); }
+.nightwatch-controls .nightwatch-action { display: flex; gap: 10px; }
+@media (max-width: 640px) {
+  #game { min-height: 240px; border-radius: 9px; }
+  .nightwatch-shell { border-radius: 9px; }
+  .nightwatch-controls { inset: auto 8px 8px; }
+  .nightwatch-controls button, .nightwatch-controls [data-control] { min-width: 44px; min-height: 44px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #game { height: min(100dvh, 100%); min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nightwatch-controls button, .nightwatch-button { transition: none; }
+}
